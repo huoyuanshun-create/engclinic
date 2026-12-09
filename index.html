@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>知错 EngClinic — 大学工科错题诊断智能体</title>
+  <link rel="stylesheet" href="./css/tokens.css?v=3" />
+  <link rel="stylesheet" href="./css/layout.css?v=3" />
+  <link rel="stylesheet" href="./css/components.css?v=3" />
+</head>
+<body class="blueprint-bg">
+  <noscript>
+    <div style="padding:16px;background:#FEF2F2;color:#991B1B;border-bottom:1px solid #FECACA;font-family:sans-serif;text-align:center;">
+      知错 EngClinic 需要启用 JavaScript 以运行交互式错题诊断、机构运动学仿真与本地复习队列。Please enable JavaScript to use EngClinic.
+    </div>
+  </noscript>
+  <div class="app-shell">
+    <!-- 顶部导航栏 -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand" id="brandHomeBtn">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name" data-i18n="brandName">知错 EngClinic</span>
+            <span class="brand-sub" data-i18n="brandSub">工科错题诊断智能体</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main Navigation">
+          <button type="button" class="nav-tab active" data-route="home" data-i18n="navHome">首页概览</button>
+          <button type="button" class="nav-tab" data-route="diagnosis" data-i18n="navDiagnosis">错题诊断</button>
+          <button type="button" class="nav-tab" data-route="review">
+            <span data-i18n="navReview">错题本与复习</span>
+            <span class="nav-badge" data-due-badge style="display:none;">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-route="workflow" data-i18n="navWorkflow">Agent 工作流</button>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-segmented" role="group" aria-label="Language Selector">
+            <button type="button" class="lang-seg-btn active" data-set-lang="zh">简</button>
+            <button type="button" class="lang-seg-btn" data-set-lang="zh-HK">繁</button>
+            <button type="button" class="lang-seg-btn" data-set-lang="en">EN</button>
+          </div>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+
+      <!-- 移动端折叠导航 -->
+      <div class="mobile-nav-drawer" id="mobileDrawer">
+        <button type="button" class="nav-tab" data-route="home" data-i18n="navHome">首页概览</button>
+        <button type="button" class="nav-tab" data-route="diagnosis" data-i18n="navDiagnosis">错题诊断</button>
+        <button type="button" class="nav-tab" data-route="review">
+          <span data-i18n="navReview">错题本与复习</span>
+          <span class="nav-badge" data-due-badge style="display:none;">0</span>
+        </button>
+        <button type="button" class="nav-tab" data-route="workflow" data-i18n="navWorkflow">Agent 工作流</button>
+      </div>
+    </header>
+
+    <!-- 评委 60 秒导览浮条容器 -->
+    <div id="judgeTourBanner" class="judge-tour-host"></div>
+
+    <!-- 主视图容器 -->
+    <main class="main-content">
+      <div class="container" id="appRoot"></div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span data-i18n="footerText">知错 EngClinic · 香港「智赋香江 AI 智能体应用大赛」教育与文化创意赛道原型 · 纯前端静态运行</span>
+        <span class="pill pill-slate" data-i18n="footerPrivacy">学术诚信优先 · 本地存储数据最小化</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 全局 Toast 容器 -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- 顺序加载经典脚本（兼容 file:// 双击预览与 GitHub Pages 子路径部署） -->
+  <script defer src="./js/data/i18n.js?v=3"></script>
+  <script defer src="./js/data/cases.js?v=3"></script>
+  <script defer src="./js/data/workflowData.js?v=3"></script>
+  <script defer src="./js/api/diagnosisService.js?v=3"></script>
+  <script defer src="./js/modules/storage.js?v=3"></script>
+  <script defer src="./js/modules/mechanismSim.js?v=3"></script>
+  <script defer src="./js/modules/formulaCard.js?v=3"></script>
+  <script defer src="./js/modules/reviewCharts.js?v=3"></script>
+  <script defer src="./js/modules/views.js?v=3"></script>
+  <script defer src="./js/app.js?v=3"></script>
+</body>
+</html>
