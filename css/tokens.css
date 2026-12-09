@@ -1,0 +1,164 @@
+/* =========================================================
+   知错 EngClinic — 设计变量与工程蓝图主题系统
+   ========================================================= */
+
+:root {
+  /* 品牌主色 — 工程蓝 */
+  --primary: #1D4ED8;
+  --primary-hover: #1E40AF;
+  --primary-soft: #EFF6FF;
+  --primary-border: #BFDBFE;
+  --accent: #0284C7;
+  --accent-soft: #E0F2FE;
+
+  /* 表面与中性色 */
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-elevated: #FFFFFF;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* 文本层级 */
+  --text-main: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* 诊断语义色 */
+  --error-first: #DC2626;
+  --error-first-bg: #FEF2F2;
+  --error-first-border: #FECACA;
+
+  --error-cascade: #EA580C;
+  --error-cascade-bg: #FFF7ED;
+  --error-cascade-border: #FED7AA;
+
+  --socratic: #D97706;
+  --socratic-bg: #FFFBEB;
+  --socratic-border: #FDE68A;
+
+  --verified: #059669;
+  --verified-bg: #ECFDF5;
+  --verified-border: #A7F3D0;
+
+  /* 蓝图深色主题（用于公式卡切换及工作流高亮） */
+  --blueprint-dark: #0B1930;
+  --blueprint-dark-2: #122645;
+  --blueprint-grid: rgba(29, 78, 216, 0.045);
+  --blueprint-grid-major: rgba(29, 78, 216, 0.085);
+
+  /* 字体与圆角 */
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+
+  /* 阴影 */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 18px 40px -10px rgba(15, 23, 42, 0.14);
+
+  /* 动效 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 160ms var(--ease-out);
+  --transition-normal: 240ms var(--ease-out);
+
+  /* 容器与顶栏尺寸 */
+  --nav-height: 64px;
+  --container-max: 1240px;
+}
+
+/* 基础重置 */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 克制的工程蓝图网格背景（极低对比度，不干扰阅读） */
+.blueprint-bg {
+  background-image:
+    linear-gradient(to right, var(--blueprint-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--blueprint-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-major) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background-position: 0 0;
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+}
+
+/* 工程数学公式排版辅助 */
+.math-expr {
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-style: normal;
+  letter-spacing: 0.01em;
+}
+
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  font-size: 0.9em;
+  line-height: 1.15;
+}
+
+.math-frac .num {
+  padding: 0 4px 2px;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.math-frac .den {
+  padding: 2px 4px 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
